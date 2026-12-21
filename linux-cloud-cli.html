@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linux Command Line for the Cloud</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f7f7fc;--fg:#1d1b4b;--muted:#5a5878;--card:#fff;--accent:#4f46e5;--border:#dcdbea;--code:#14122e;--codefg:#d7f5dd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12112a;--fg:#ececff;--muted:#a9a8c8;--card:#1c1b3a;--accent:#8b85ff;--border:#33325a;--code:#0b0a1c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:12px 0 8px}
+.lead{color:var(--muted);max-width:620px}
+h2{margin:36px 0 12px;font-size:1.4rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:8px 18px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+@media(min-width:640px){.row{grid-template-columns:260px 1fr;gap:16px}}
+code{background:var(--code);color:var(--codefg);padding:3px 8px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;word-break:break-word}
+.row span{color:var(--muted)}
+pre{background:var(--code);color:var(--codefg);padding:16px;border-radius:14px;overflow-x:auto;font-size:.88rem;line-height:1.55}
+.tip{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🐧 Linux Command Line for the Cloud</h1>
+<p class="lead">Most cloud servers (AWS EC2, Google Cloud, Azure, DigitalOcean) run Linux and are managed through the terminal. This guide covers the essential commands to connect, navigate, manage files, check the system and deploy a website.</p>
+
+<h2>1. Connect to a cloud server</h2>
+<div class="card">
+<div class="row"><code>ssh user@server-ip</code><span>Log in to a remote server</span></div>
+<div class="row"><code>ssh -i key.pem ubuntu@server-ip</code><span>Log in using a private key file</span></div>
+<div class="row"><code>chmod 400 key.pem</code><span>Protect the key (SSH refuses open keys)</span></div>
+<div class="row"><code>scp file.txt user@server-ip:~/</code><span>Copy a file to the server</span></div>
+<div class="row"><code>exit</code><span>Close the SSH session</span></div>
+</div>
+
+<h2>2. Navigation</h2>
+<div class="card">
+<div class="row"><code>pwd</code><span>Show current directory</span></div>
+<div class="row"><code>ls -la</code><span>List all files with details</span></div>
+<div class="row"><code>cd /var/www</code><span>Change directory</span></div>
+<div class="row"><code>cd ..</code><span>Go up one level</span></div>
+<div class="row"><code>cd ~</code><span>Go to home directory</span></div>
+</div>
+
+<h2>3. Files and folders</h2>
+<div class="card">
+<div class="row"><code>mkdir project</code><span>Create a folder</span></div>
+<div class="row"><code>touch index.html</code><span>Create an empty file</span></div>
+<div class="row"><code>cp a.txt b.txt</code><span>Copy a file</span></div>
+<div class="row"><code>mv old.txt new.txt</code><span>Move or rename</span></div>
+<div class="row"><code>rm file.txt</code><span>Delete a file</span></div>
+<div class="row"><code>rm -r folder</code><span>Delete a folder (be careful)</span></div>
+<div class="row"><code>cat file.txt</code><span>Print file contents</span></div>
+<div class="row"><code>nano file.txt</code><span>Edit a file in the terminal</span></div>
+<div class="row"><code>grep "error" app.log</code><span>Search for text in a file</span></div>
+</div>
+
+<h2>4. Permissions</h2>
+<div class="card">
+<div class="row"><code>chmod 755 script.sh</code><span>Owner full access, others read and run</span></div>
+<div class="row"><code>chown user:group file</code><span>Change file owner</span></div>
+<div class="row"><code>sudo command</code><span>Run a command as administrator</span></div>
+<div class="row"><code>whoami</code><span>Show the current user</span></div>
+</div>
+
+<h2>5. System and processes</h2>
+<div class="card">
+<div class="row"><code>top</code><span>Live CPU and memory usage</span></div>
+<div class="row"><code>ps aux</code><span>List running processes</span></div>
+<div class="row"><code>kill PID</code><span>Stop a process by its ID</span></div>
+<div class="row"><code>df -h</code><span>Disk space</span></div>
+<div class="row"><code>free -h</code><span>Memory usage</span></div>
+<div class="row"><code>uname -a</code><span>OS and kernel information</span></div>
+<div class="row"><code>systemctl status nginx</code><span>Check a service</span></div>
+<div class="row"><code>sudo systemctl restart nginx</code><span>Restart a service</span></div>
+</div>
+
+<h2>6. Packages and networking</h2>
+<div class="card">
+<div class="row"><code>sudo apt update</code><span>Refresh package list (Ubuntu/Debian)</span></div>
+<div class="row"><code>sudo apt install nginx</code><span>Install software</span></div>
+<div class="row"><code>curl http://localhost</code><span>Fetch a page from the terminal</span></div>
+<div class="row"><code>ping google.com</code><span>Test connectivity</span></div>
+<div class="row"><code>ip a</code><span>Show IP addresses</span></div>
+<div class="row"><code>ss -tuln</code><span>Show open ports</span></div>
+<div class="row"><code>sudo ufw allow 80</code><span>Open port 80 in the firewall</span></div>
+</div>
+
+<h2>7. Logs</h2>
+<div class="card">
+<div class="row"><code>tail -f /var/log/nginx/access.log</code><span>Watch a log live</span></div>
+<div class="row"><code>journalctl -u nginx</code><span>Service logs via systemd</span></div>
+<div class="row"><code>history</code><span>Previously used commands</span></div>
+</div>
+
+<h2>8. Practice: deploy a website on a server</h2>
+<pre>ssh -i key.pem ubuntu@SERVER_IP
+sudo apt update
+sudo apt install nginx -y
+sudo systemctl enable --now nginx
+cd /var/www/html
+sudo nano index.html      # paste your page, save with Ctrl+O, exit Ctrl+X
+sudo ufw allow 80
+curl http://localhost     # should print your HTML
+# Now open http://SERVER_IP in a browser</pre>
+<p class="tip"><strong>Tip:</strong> Press <code>Tab</code> to auto-complete names and <code>Ctrl+C</code> to stop a running command. Use <code>man command</code> to read the manual of any command.</p>
+
+<footer>Linux Command Line for the Cloud: beginner reference guide.</footer>
+</div>
+</body>
+</html>
